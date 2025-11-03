@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: callplannerpro-urssaf-cesu-v7
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    autoDeploy: false
+    healthCheckPath: /

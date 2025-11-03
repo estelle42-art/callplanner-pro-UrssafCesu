@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CallPlanner PRO – URSSAF CESU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>CallPlanner PRO – URSSAF CESU</h1>
+    <div class="badge">v7</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Connexion</h2>
+      <p>Accès « Manager » par code. Les codes sont modifiables dans <code>codes.json</code> (clé <code>managerCodes</code>).</p>
+      <div class="login-row">
+        <input id="codeInput" placeholder="Code manager" autocomplete="off">
+        <button id="loginBtn">Entrer</button>
+      </div>
+      <p id="loginHint" class="hint">Astuce : vous pouvez changer/retirer le code à tout moment en éditant <code>codes.json</code>.</p>
+      <p id="loginMsg" class="msg"></p>
+    </section>
+
+    <section class="card" id="plannerCard" hidden>
+      <h2>Planification téléphonique</h2>
+      <div class="toolbar">
+        <input type="file" id="excelInput" accept=".xlsx,.xls,.csv">
+        <button id="exportBtn">Exporter le planning (CSV)</button>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Mode d’emploi</h2>
+      <ol>
+        <li>Entrer le code « manager ».</li>
+        <li>Importer le fichier de planning (Excel ou CSV).</li>
+        <li>Vérifier la répartition et exporter si besoin.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© URSSAF CESU – usage interne. Build v7.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.19.3/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
